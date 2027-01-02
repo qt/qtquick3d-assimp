@@ -78,7 +78,9 @@ struct ColladaMeshIndex {
         }
     }
 
-    bool operator==(const ColladaMeshIndex &other) const = default;
+     bool operator==(const ColladaMeshIndex &other) const {
+        return mMeshID == other.mMeshID && mSubMesh == other.mSubMesh && mMaterial == other.mMaterial; 
+    }
 };
 
 // Hash function for ColladaMeshIndex
