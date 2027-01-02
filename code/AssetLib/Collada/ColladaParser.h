@@ -51,7 +51,7 @@
 #include <assimp/ai_assert.h>
 #include <assimp/XmlParser.h>
 
-#include <map>
+#include <unordered_map>
 
 namespace Assimp {
 
@@ -68,7 +68,7 @@ class ColladaParser {
 
 public:
     /// Map for generic metadata as aiString.
-    using StringMetaData = std::map<std::string, aiString>;
+    using StringMetaData = std::unordered_map<std::string, aiString>;
 
     /// Constructor from XML file.
     ColladaParser(IOSystem *pIOHandler, const std::string &pFile);
@@ -224,7 +224,7 @@ protected:
 
     /// Finds the item in the given library by its reference, throws if not found
     template <typename Type>
-    const Type &ResolveLibraryReference(const std::map<std::string, Type> &pLibrary, const std::string &pURL) const;
+    const Type &ResolveLibraryReference(const std::unordered_map<std::string, Type> &pLibrary, const std::string &pURL) const;
 
 private:
     /// Filename, for a verbose error message
@@ -235,47 +235,47 @@ private:
 
     /// All data arrays found in the file by ID. Might be referred to by actually
     ///     everyone. Collada, you are a steaming pile of indirection.
-    using DataLibrary = std::map<std::string, Collada::Data> ;
+    using DataLibrary = std::unordered_map<std::string, Collada::Data> ;
     DataLibrary mDataLibrary;
 
     /// Same for accessors which define how the data in a data array is accessed.
-    using AccessorLibrary = std::map<std::string, Collada::Accessor> ;
+    using AccessorLibrary = std::unordered_map<std::string, Collada::Accessor> ;
     AccessorLibrary mAccessorLibrary;
 
     /// Mesh library: mesh by ID
-    using MeshLibrary = std::map<std::string, Collada::Mesh *>;
+    using MeshLibrary = std::unordered_map<std::string, Collada::Mesh *>;
     MeshLibrary mMeshLibrary;
 
     /// node library: root node of the hierarchy part by ID
-    using NodeLibrary = std::map<std::string, Collada::Node *>;
+    using NodeLibrary = std::unordered_map<std::string, Collada::Node *>;
     NodeLibrary mNodeLibrary;
 
     /// Image library: stores texture properties by ID
-    using ImageLibrary = std::map<std::string, Collada::Image> ;
+    using ImageLibrary = std::unordered_map<std::string, Collada::Image> ;
     ImageLibrary mImageLibrary;
 
     /// Effect library: surface attributes by ID
-    using EffectLibrary = std::map<std::string, Collada::Effect> ;
+    using EffectLibrary = std::unordered_map<std::string, Collada::Effect> ;
     EffectLibrary mEffectLibrary;
 
     /// Material library: surface material by ID
-    using MaterialLibrary = std::map<std::string, Collada::Material> ;
+    using MaterialLibrary = std::unordered_map<std::string, Collada::Material> ;
     MaterialLibrary mMaterialLibrary;
 
     /// Light library: surface light by ID
-    using LightLibrary = std::map<std::string, Collada::Light> ;
+    using LightLibrary = std::unordered_map<std::string, Collada::Light> ;
     LightLibrary mLightLibrary;
 
     /// Camera library: surface material by ID
-    using CameraLibrary = std::map<std::string, Collada::Camera> ;
+    using CameraLibrary = std::unordered_map<std::string, Collada::Camera> ;
     CameraLibrary mCameraLibrary;
 
     /// Controller library: joint controllers by ID
-    using ControllerLibrary = std::map<std::string, Collada::Controller> ;
+    using ControllerLibrary = std::unordered_map<std::string, Collada::Controller> ;
     ControllerLibrary mControllerLibrary;
 
     /// Animation library: animation references by ID
-    using AnimationLibrary = std::map<std::string, Collada::Animation *> ;
+    using AnimationLibrary = std::unordered_map<std::string, Collada::Animation *> ;
     AnimationLibrary mAnimationLibrary;
 
     /// Animation clip library: clip animation references by ID
@@ -306,8 +306,8 @@ private:
 // ------------------------------------------------------------------------------------------------
 // Finds the item in the given library by its reference, throws if not found
 template <typename Type>
-const Type &ColladaParser::ResolveLibraryReference(const std::map<std::string, Type> &pLibrary, const std::string &pURL) const {
-    typename std::map<std::string, Type>::const_iterator it = pLibrary.find(pURL);
+const Type &ColladaParser::ResolveLibraryReference(const std::unordered_map<std::string, Type> &pLibrary, const std::string &pURL) const {
+    auto it = pLibrary.find(pURL);
     if (it == pLibrary.end()) {
         throw DeadlyImportError("Unable to resolve library reference \"", pURL, "\".");
     }

@@ -49,7 +49,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <assimp/mesh.h>
 
 #include <cstdint>
-#include <map>
+#include <unordered_map>
 #include <memory>
 #include <set>
 #include <vector>
@@ -207,7 +207,7 @@ struct SemanticMappingTable {
     std::string mMatName;
 
     /// List of semantic map commands, grouped by effect semantic name
-    using InputSemanticMap = std::map<std::string, InputSemanticMapEntry>;
+    using InputSemanticMap = std::unordered_map<std::string, InputSemanticMapEntry>;
     InputSemanticMap mMap;
 
     /// For std::find
@@ -223,7 +223,7 @@ struct MeshInstance {
     std::string mMeshOrController;
 
     ///< Map of materials by the subgroup ID they're applied to
-    std::map<std::string, SemanticMappingTable> mMaterials;
+    std::unordered_map<std::string, SemanticMappingTable> mMaterials;
 };
 
 /// A reference to a camera inside a node
@@ -545,7 +545,7 @@ struct Effect {
     bool mInvertTransparency;
 
     /// local params referring to each other by their SID
-    using ParamLibrary = std::map<std::string, Collada::EffectParam>;
+    using ParamLibrary = std::unordered_map<std::string, Collada::EffectParam>;
     ParamLibrary mParams;
 
     // MAX3D extensions

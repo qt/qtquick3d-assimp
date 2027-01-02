@@ -47,6 +47,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "ColladaParser.h"
 #include <assimp/BaseImporter.h>
 
+#include <unordered_map>
+
 struct aiNode;
 struct aiCamera;
 struct aiLight;
@@ -73,6 +75,23 @@ struct ColladaMeshIndex {
         } else {
             return mMeshID < p.mMeshID;
         }
+    }
+
+    bool operator==(const ColladaMeshIndex &other) const {
+        return mMeshID == other.mMeshID && mSubMesh == other.mSubMesh && mMaterial == other.mMaterial;
+    }
+};
+
+// Hash function for ColladaMeshIndex
+struct ColladaMeshIndexHash {
+    size_t operator()(const ColladaMeshIndex &key) const {
+        // Combine hashes of the three members
+        size_t h1 = std::hash<std::string>{}(key.mMeshID);
+        size_t h2 = std::hash<size_t>{}(key.mSubMesh);
+        size_t h3 = std::hash<std::string>{}(key.mMaterial);
+        
+        // Simple hash combination (could be improved with better mixing)
+        return h1 ^ (h2 << 1) ^ (h3 << 2);
     }
 };
 
@@ -200,10 +219,10 @@ private:
     std::string mFileName;
 
     /** Which mesh-material compound was stored under which mesh ID */
-    std::map<ColladaMeshIndex, size_t> mMeshIndexByID;
+    std::unordered_map<ColladaMeshIndex, size_t, ColladaMeshIndexHash> mMeshIndexByID;
 
     /** Which material was stored under which index in the scene */
-    std::map<std::string, size_t> mMaterialIndexByName;
+    std::unordered_map<std::string, size_t> mMaterialIndexByName;
 
     /** Accumulated meshes for the target scene */
     std::vector<aiMesh *> mMeshes;
