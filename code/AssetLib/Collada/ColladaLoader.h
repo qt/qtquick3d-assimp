@@ -58,15 +58,16 @@ struct aiAnimation;
 namespace Assimp {
 
 struct ColladaMeshIndex {
-    std::string mMeshID;
-    size_t mSubMesh;
-    std::string mMaterial;
+    std::string   mMeshID;
+    size_t        mSubMesh;
+    std::string   mMaterial;
+
     ColladaMeshIndex(const std::string &pMeshID, size_t pSubMesh, const std::string &pMaterial) :
             mMeshID(pMeshID), mSubMesh(pSubMesh), mMaterial(pMaterial) {
         ai_assert(!pMeshID.empty());
     }
 
-    bool operator<(const ColladaMeshIndex &p) const {
+    bool operator < (const ColladaMeshIndex &p) const {
         if (mMeshID == p.mMeshID) {
             if (mSubMesh == p.mSubMesh)
                 return mMaterial < p.mMaterial;
@@ -77,9 +78,7 @@ struct ColladaMeshIndex {
         }
     }
 
-    bool operator==(const ColladaMeshIndex &other) const {
-        return mMeshID == other.mMeshID && mSubMesh == other.mSubMesh && mMaterial == other.mMaterial;
-    }
+    bool operator==(const ColladaMeshIndex &other) const = default;
 };
 
 // Hash function for ColladaMeshIndex
